@@ -33,20 +33,20 @@ No Composer install, MySQL server, Apache, or Node.js build step is required for
 
 For a Windows setup, install or prepare:
 
-1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features.
+1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features. For Windows downloads, use the [official PHP for Windows downloads](https://windows.php.net/download/). Extract the PHP package (for example, to `C:\\php`) and use the included `php.exe`.
 2. PHP extensions **PDO**, **pdo_sqlite**, and **sqlite3** enabled.
 3. A modern browser such as Chrome, Edge, or Firefox.
 4. The PetRide project files.
 
-The project has been developed using a PHP executable at `C:\\php\\php.exe`. If PHP is installed somewhere else, replace that path in the commands below with the location of your own `php.exe`.
+The project has been developed using a PHP executable at `C:\php\php.exe`. If PHP is installed somewhere else, replace that path in the commands below with the location of your own `php.exe`.
 
 ### Check PHP and SQLite support
 
 Open PowerShell and run:
 
 ```powershell
-C:\\php\\php.exe -v
-C:\\php\\php.exe -m
+C:\php\php.exe -v
+C:\php\php.exe -m
 ```
 
 The module list should include:
@@ -58,7 +58,7 @@ The module list should include:
 To see which configuration file PHP is loading:
 
 ```powershell
-C:\\php\\php.exe --ini
+C:\php\php.exe --ini
 ```
 
 If SQLite modules are missing:
@@ -77,7 +77,7 @@ If SQLite modules are missing:
    extension=sqlite3
    ```
 
-4. Save `php.ini`, then run `C:\\php\\php.exe -m` again to confirm the modules appear.
+4. Save `php.ini`, then run `C:\php\php.exe -m` again to confirm the modules appear.
 
 If the modules still do not load, check that the PHP package and extension files are from the same PHP distribution and architecture.
 
@@ -94,7 +94,7 @@ The repository contains a folder named `petrideGIT`. Open that folder in PowerSh
 For example, if you extracted the repository into your Documents folder:
 
 ```powershell
-cd "$HOME\Documents\Petride-6th-group-\petrideGIT"
+cd "C:\\path\\to\\extracted-repository\\petrideGIT"
 ```
 
 Your extracted repository folder may have a slightly different name. The important point is to run the commands below from inside `petrideGIT`, not from the outer repository folder.
@@ -104,7 +104,7 @@ Your extracted repository folder may have a slightly different name. The importa
 A fresh copy of the repository does not contain a ready-made `petride.sqlite` database. Create it by running the setup script from the `petrideGIT` project root:
 
 ```powershell
-C:\\php\\php.exe database\\setup.php
+C:\php\php.exe database\setup.php
 ```
 
 A successful setup prints a message similar to:
@@ -119,7 +119,7 @@ The setup script creates the tables and applies the small booking-detail migrati
 You can verify that the tables exist:
 
 ```powershell
-C:\\php\\php.exe database\\verify.php
+C:\php\php.exe database\verify.php
 ```
 
 The generated database file is:
@@ -137,7 +137,7 @@ The first administrator is created from the command line. Do this after creating
 From the `petrideGIT` project root, run:
 
 ```powershell
-C:\\php\\php.exe database\\create_admin.php
+C:\php\php.exe database\create_admin.php
 ```
 
 The script asks for:
@@ -174,7 +174,7 @@ Customers will see the saved services on the booking page.
 Keep PowerShell open in the `petrideGIT` project root and run:
 
 ```powershell
-C:\\php\\php.exe -S localhost:8000
+C:\php\php.exe -S localhost:8000
 ```
 
 The terminal should show that the PHP development server has started. Leave this terminal window open while using PetRide. To stop the server, press **Ctrl + C**.
@@ -188,7 +188,7 @@ Do not open the PHP files directly with `file://`; they must be served through P
 If port 8000 is already in use, start PHP on another port, for example:
 
 ```powershell
-C:\\php\\php.exe -S localhost:8001
+C:\php\php.exe -S localhost:8001
 ```
 
 Then open `http://localhost:8001/app/views/home.php`.
@@ -223,11 +223,11 @@ Use the account created with `database/create_admin.php`. Administrator accounts
 Make sure the database has been initialized first. Run these commands from the `petrideGIT` project root:
 
 ```powershell
-C:\\php\\php.exe tests\\test_user_model.php
-C:\\php\\php.exe tests\\test_models.php
-C:\\php\\php.exe tests\\test_auth_controller.php
-C:\\php\\php.exe tests\\test_remember_token.php
-C:\\php\\php.exe tests\\test_controllers.php
+C:\php\php.exe tests\test_user_model.php
+C:\php\php.exe tests\test_models.php
+C:\php\php.exe tests\test_auth_controller.php
+C:\php\php.exe tests\test_remember_token.php
+C:\php\php.exe tests\test_controllers.php
 ```
 
 Each test script prints its results in PowerShell. The test files use transactions and roll back their test records so that test accounts and test bookings are not intentionally left in the project database.
@@ -238,7 +238,7 @@ Each test script prints its results in PowerShell. The test files use transactio
 PHP cannot find the SQLite PDO driver. Check the loaded `php.ini` and confirm that `pdo_sqlite` and `sqlite3` appear in `php -m`. Restart the PHP server after changing the configuration.
 
 ### `PetRide database was not found`
-Run `C:\\php\\php.exe database\\setup.php` from inside the `petrideGIT` project root. Confirm that `database\\petride.sqlite` was created.
+Run `C:\php\php.exe database\setup.php` from inside the `petrideGIT` project root. Confirm that `database\petride.sqlite` was created.
 
 ### The browser shows a 404 or the PHP code is downloaded/displayed
 Make sure the PHP server is running and open the full local URL ending in `/app/views/home.php`. Do not open the file from Windows Explorer.
