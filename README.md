@@ -1,2 +1,302 @@
-# Petride-6th-group-
-Pet transportation booking information system
+# PetRide
+### Pet Transportation Booking Information System
+
+PetRide is a university group project: a web-based pet transportation booking system. Customers can register pets and create bookings, administrators can manage bookings and assign couriers, and couriers can update delivery progress.
+
+This project is intended to run locally for development, learning, and classroom demonstrations. It does **not** process real payments or transfer money. Payment methods and payment-status changes are simulated in the project database.
+
+---
+
+## 1. Project features
+
+- Customer registration, login, logout, pet profiles, and booking history.
+- Courier registration, login, availability, assigned tasks, and delivery status updates.
+- Administrator login, booking management, courier assignment, customer directory, and database viewer.
+- Service catalogue with prices stored in SQLite.
+- Booking cancellation rules for customers and administrators.
+- Demo payment records with manually updated statuses.
+- English and Indonesian interface.
+- PHP REST API used by the frontend.
+- Automated PHP model and controller tests.
+
+## 2. Technology
+
+- **Frontend:** HTML, CSS, and JavaScript.
+- **Backend:** Native PHP (no PHP framework).
+- **Database:** SQLite.
+- **Database access:** PDO with the SQLite driver.
+- **Local development server:** PHP built-in web server.
+
+No Composer install, MySQL server, Apache, or Node.js build step is required for the current project.
+
+## 3. Requirements
+
+For a Windows setup, install or prepare:
+
+1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features.
+2. PHP extensions **PDO**, **pdo_sqlite**, and **sqlite3** enabled.
+3. A modern browser such as Chrome, Edge, or Firefox.
+4. The PetRide project files.
+
+The project has been developed using a PHP executable at `C:\\php\\php.exe`. If PHP is installed somewhere else, replace that path in the commands below with the location of your own `php.exe`.
+
+### Check PHP and SQLite support
+
+Open PowerShell and run:
+
+```powershell
+C:\\php\\php.exe -v
+C:\\php\\php.exe -m
+```
+
+The module list should include:
+
+- `PDO`
+- `pdo_sqlite`
+- `sqlite3`
+
+To see which configuration file PHP is loading:
+
+```powershell
+C:\\php\\php.exe --ini
+```
+
+If SQLite modules are missing:
+
+1. Open the loaded `php.ini` shown by the command above. If PHP does not have one yet, copy `php.ini-development` to `php.ini` in the PHP installation folder.
+2. Make sure the extension directory points to PHP's `ext` folder. A typical Windows setting is:
+
+   ```ini
+   extension_dir = "ext"
+   ```
+
+3. Find these lines and remove the leading semicolon, if present:
+
+   ```ini
+   extension=pdo_sqlite
+   extension=sqlite3
+   ```
+
+4. Save `php.ini`, then run `C:\\php\\php.exe -m` again to confirm the modules appear.
+
+If the modules still do not load, check that the PHP package and extension files are from the same PHP distribution and architecture.
+
+## 4. Download the project
+
+Download the ZIP from the GitHub repository:
+
+[PetRide GitHub repository](https://github.com/AndhikaRendi/Petride-6th-group-)
+
+Choose **Code → Download ZIP**, then extract it.
+
+The repository contains a folder named `petrideGIT`. Open that folder in PowerShell or in your code editor. It is the **project root**: it contains `app`, `config`, `database`, `docs`, `public`, and `tests`.
+
+For example, if you extracted the repository into your Documents folder:
+
+```powershell
+cd "$HOME\Documents\Petride-6th-group-\petrideGIT"
+```
+
+Your extracted repository folder may have a slightly different name. The important point is to run the commands below from inside `petrideGIT`, not from the outer repository folder.
+
+## 5. Create the SQLite database
+
+A fresh copy of the repository does not contain a ready-made `petride.sqlite` database. Create it by running the setup script from the `petrideGIT` project root:
+
+```powershell
+C:\\php\\php.exe database\\setup.php
+```
+
+A successful setup prints a message similar to:
+
+```text
+PetRide database created or updated successfully!
+Database location: ...\petrideGIT\database\petride.sqlite
+```
+
+The setup script creates the tables and applies the small booking-detail migration used by the project. It uses `CREATE TABLE IF NOT EXISTS` and does not intentionally erase existing records.
+
+You can verify that the tables exist:
+
+```powershell
+C:\\php\\php.exe database\\verify.php
+```
+
+The generated database file is:
+
+```text
+database/petride.sqlite
+```
+
+**Important: protect this file.** It contains the local users, pets, services, bookings, couriers, and payment records. When downloading a newer project ZIP to update an existing installation, do not overwrite or delete your existing `database/petride.sqlite` file. Back it up before making project updates.
+
+## 6. Create the first administrator account
+
+The first administrator is created from the command line. Do this after creating the database.
+
+From the `petrideGIT` project root, run:
+
+```powershell
+C:\\php\\php.exe database\\create_admin.php
+```
+
+The script asks for:
+
+- Administrator name
+- Email address
+- Password
+- Password confirmation
+
+Use a password with at least 8 characters. **The password is visible while you type it in the terminal**, so keep the terminal private.
+
+When successful, the script confirms that the administrator account was created and shows its user ID. The password is stored as a password hash in the database.
+
+The script only creates the first administrator. If an administrator already exists, it exits without creating another one. In that case, use the existing administrator account.
+
+After the first administrator is created, you can sign in through the normal PetRide login page.
+
+## 7. Add services before creating bookings
+
+A newly initialized database has no service catalogue entries. Add the services your group wants to demonstrate:
+
+1. Start the local server (see the next section) and sign in with the administrator account.
+2. Open **View Database** from the admin dashboard.
+3. Choose the **Services** table.
+4. Enter a service name, description, and price, then add the service.
+5. Repeat for any other services required by your demonstration.
+
+Enter service prices as whole Rupiah numbers without dots or commas. For example, enter `85000` for **Rp 85.000**.
+
+Customers will see the saved services on the booking page.
+
+## 8. Start the local PHP server
+
+Keep PowerShell open in the `petrideGIT` project root and run:
+
+```powershell
+C:\\php\\php.exe -S localhost:8000
+```
+
+The terminal should show that the PHP development server has started. Leave this terminal window open while using PetRide. To stop the server, press **Ctrl + C**.
+
+Open the application in your browser:
+
+**[http://localhost:8000/app/views/home.php](http://localhost:8000/app/views/home.php)**
+
+Do not open the PHP files directly with `file://`; they must be served through PHP.
+
+If port 8000 is already in use, start PHP on another port, for example:
+
+```powershell
+C:\\php\\php.exe -S localhost:8001
+```
+
+Then open `http://localhost:8001/app/views/home.php`.
+
+### Main pages
+
+| Page | Local URL |
+|---|---|
+| Home | `http://localhost:8000/app/views/home.php` |
+| Login | `http://localhost:8000/app/views/login.php` |
+| Customer registration | `http://localhost:8000/app/views/register.php` |
+| Courier registration | `http://localhost:8000/app/views/courier-register.php` |
+| Customer dashboard | `http://localhost:8000/app/views/dashboard.php` |
+| Courier dashboard | `http://localhost:8000/app/views/courier-dashboard.php` |
+| Admin dashboard | `http://localhost:8000/app/views/admin-dashboard.php` |
+
+Sign in through the login page. PetRide redirects signed-in users to the dashboard for their account role.
+
+## 9. Create test accounts
+
+### Customer
+Use **Create an Account** on the home page, or open the customer registration page. After registering, sign in and add a pet before creating a booking.
+
+### Courier
+Use the courier registration page. A newly registered courier starts as **Unavailable**. Sign in to the courier portal and set the status to **Available** before an administrator can assign a booking.
+
+### Administrator
+Use the account created with `database/create_admin.php`. Administrator accounts are not created through the public customer registration form.
+
+## 10. Run the automated PHP tests
+
+Make sure the database has been initialized first. Run these commands from the `petrideGIT` project root:
+
+```powershell
+C:\\php\\php.exe tests\\test_user_model.php
+C:\\php\\php.exe tests\\test_models.php
+C:\\php\\php.exe tests\\test_auth_controller.php
+C:\\php\\php.exe tests\\test_remember_token.php
+C:\\php\\php.exe tests\\test_controllers.php
+```
+
+Each test script prints its results in PowerShell. The test files use transactions and roll back their test records so that test accounts and test bookings are not intentionally left in the project database.
+
+## 11. Troubleshooting
+
+### `could not find driver`
+PHP cannot find the SQLite PDO driver. Check the loaded `php.ini` and confirm that `pdo_sqlite` and `sqlite3` appear in `php -m`. Restart the PHP server after changing the configuration.
+
+### `PetRide database was not found`
+Run `C:\\php\\php.exe database\\setup.php` from inside the `petrideGIT` project root. Confirm that `database\\petride.sqlite` was created.
+
+### The browser shows a 404 or the PHP code is downloaded/displayed
+Make sure the PHP server is running and open the full local URL ending in `/app/views/home.php`. Do not open the file from Windows Explorer.
+
+### The server says the address/port is already in use
+Another process is using port 8000. Stop the other PHP server with Ctrl + C, or start this one on port 8001 and use the matching browser URL.
+
+### The admin creation script says an administrator already exists
+This is expected when an admin account has already been created in the current database. Use that account to sign in. Do not delete the SQLite database just to create another administrator.
+
+### A page still looks unchanged after updating files
+Make sure the new project files were copied into the existing `petrideGIT` folder, restart the PHP server, and hard-refresh the browser with **Ctrl + Shift + R**. Keep the existing `database/petride.sqlite` file.
+
+### Login or API requests do not keep the signed-in session
+Use `localhost` consistently for the server and browser. Do not alternate between `localhost` and `127.0.0.1`, because the browser treats their session cookies separately.
+
+## 12. Project structure
+
+```text
+petrideGIT/
+├── app/
+│   ├── controllers/    # PHP request and business-logic controllers
+│   ├── includes/       # Shared authentication and page helpers
+│   ├── models/         # Database models
+│   └── views/          # Customer, courier, and admin pages
+├── config/
+│   └── database.php    # PDO connection to SQLite
+├── database/
+│   ├── create_admin.php
+│   ├── schema.sql
+│   ├── setup.php
+│   └── verify.php
+├── docs/
+│   └── api-guide.md    # REST API guide
+├── postman/            # Postman collection
+├── public/
+│   ├── api/            # REST API entry point
+│   ├── css/
+│   ├── images/
+│   └── js/
+├── routes/
+└── tests/              # PHP model and controller tests
+```
+
+## 13. API and project notes
+
+- API entry point: `public/api/index.php`.
+- API requests use the `route` query parameter. For example: `http://localhost:8000/public/api/index.php?route=services`.
+- API routes that require login use the same PHP session as the website.
+- More API route details and example request bodies are in [docs/api-guide.md](petrideGIT/docs/api-guide.md) when viewed from the repository root.
+- The Postman collection is located in `postman/`.
+
+## 14. Demo limitations
+
+PetRide is a classroom project and local prototype, not a deployed commercial transport service.
+
+- The PHP built-in server is for local development and demonstration, not production hosting.
+- Demo payment methods and statuses do not connect to banks, cards, QRIS, or e-wallet providers.
+- No real money is charged, transferred, or refunded.
+- Courier delivery progression is updated through the dashboard; live GPS tracking is not implemented.
+- Use fictional or consented test data for classroom demonstrations.
