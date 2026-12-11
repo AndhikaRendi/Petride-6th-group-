@@ -130,6 +130,23 @@ database/petride.sqlite
 
 **Important: protect this file.** It contains the local users, pets, services, bookings, couriers, and payment records. When downloading a newer project ZIP to update an existing installation, do not overwrite or delete your existing `database/petride.sqlite` file. Back it up before making project updates.
 
+### Reset the entire database (destructive)
+
+Use this only when you intentionally want to erase **all** existing PetRide data and start over. The reset removes all administrator, customer, and courier accounts; pets; services; bookings; payment records; and remember-me sessions. It cannot be undone.
+
+1. Stop the PHP development server with **Ctrl + C** and close any other program that may be using the database.
+2. From the `petrideGIT` project root, run:
+
+   ```powershell
+   C:\php\php.exe database\reset.php
+   ```
+
+3. Read the warning and type `RESET` in uppercase when prompted. Any other response cancels the operation.
+4. The script deletes the existing SQLite database files and recreates an empty database using the current schema.
+5. Create a new administrator with `C:\php\php.exe database\create_admin.php`, then add your services again through **Admin Dashboard → View Database → Services**.
+
+This reset command is separate from `database/setup.php`. The normal setup command remains non-destructive and should be used for a fresh setup or to apply the project's table updates without intentionally deleting existing records.
+
 ## 6. Create the first administrator account
 
 The first administrator is created from the command line. Do this after creating the database.
