@@ -1,9 +1,9 @@
 # PetRide
 ### Pet Transportation Booking Information System
 
-PetRide is a university group project: a web-based pet transportation booking system. Customers can register pets and create bookings, administrators can manage bookings and assign couriers, and couriers can update delivery progress.
+PetRide is our final Basic Web Programming semester project: a web-based pet transportation booking system developed as a university group project. Customers can register pets and create bookings, administrators can manage bookings and assign couriers, and couriers can update delivery progress.
 
-This project is intended to run locally for development, learning, and classroom demonstrations. It does **not** process real payments or transfer money. Payment methods and payment-status changes are simulated in the project database.
+The application is intended to run locally for project testing and presentation. It does **not** process real payments or transfer money. Payment methods and payment-status changes are simulated in the project database.
 
 ---
 
@@ -188,13 +188,29 @@ Customers will see the saved services on the booking page.
 
 ## 8. Start the local PHP server
 
-Keep PowerShell open in the `petrideGIT` project root and run:
+**Recommended setup: use two separate PowerShell windows.** Both windows should be opened in the `petrideGIT` project root (the folder containing `app`, `config`, `database`, `public`, and `tests`).
+
+### PowerShell window 1 — PHP server
+
+In the first window, run the PHP built-in server:
 
 ```powershell
 C:\php\php.exe -S localhost:8000
 ```
 
-The terminal should show that the PHP development server has started. Leave this terminal window open while using PetRide. To stop the server, press **Ctrl + C**.
+This window is now dedicated to the web server. Leave it open while using PetRide; it displays server activity and must keep running for the website to work. To stop the server, press **Ctrl + C** in this window.
+
+### PowerShell window 2 — project commands
+
+Open a second PowerShell window and change its current directory to the same `petrideGIT` project root:
+
+```powershell
+cd "C:\path\to\extracted-repository\petrideGIT"
+```
+
+Keep this window at the project root. Use it to run project commands such as database setup, administrator creation, database verification, automated tests, and other PHP scripts. You can use this second window while the PHP server continues running in the first window. Do not start another PHP server in this second window.
+
+If you have not initialized the database or created the first administrator yet, run those setup commands from the project root in a PowerShell window before signing in. The commands are described in the earlier sections of this README.
 
 Open the application in your browser:
 
@@ -311,7 +327,7 @@ petrideGIT/
 
 ## 14. Demo limitations
 
-PetRide is a classroom project and local prototype, not a deployed commercial transport service.
+PetRide is a final Basic Web Programming semester project and local prototype, not a deployed commercial transport service.
 
 - The PHP built-in server is for local development and demonstration, not production hosting.
 - Demo payment methods and statuses do not connect to banks, cards, QRIS, or e-wallet providers.
