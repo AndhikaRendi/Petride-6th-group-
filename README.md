@@ -33,7 +33,7 @@ No Composer install, MySQL server, Apache, or Node.js build step is required for
 
 For a Windows setup, install or prepare:
 
-1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features. For Windows downloads, use the [official PHP for Windows downloads](https://windows.php.net/download/). Extract the PHP package (for example, to `C:\\php`) and use the included `php.exe`.
+1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features. For Windows downloads, use the [official PHP for Windows downloads](https://windows.php.net/download/). Extract the PHP package (for example, to `C:\php`) and use the included `php.exe`.
 2. PHP extensions **PDO**, **pdo_sqlite**, and **sqlite3** enabled.
 3. A modern browser such as Chrome, Edge, or Firefox.
 4. The PetRide project files.
@@ -94,7 +94,7 @@ The repository contains a folder named `petrideGIT`. Open that folder in PowerSh
 For example, if you extracted the repository into your Documents folder:
 
 ```powershell
-cd "C:\\path\\to\\extracted-repository\\petrideGIT"
+cd "C:\path\to\extracted-repository\petrideGIT"
 ```
 
 Your extracted repository folder may have a slightly different name. The important point is to run the commands below from inside `petrideGIT`, not from the outer repository folder.
