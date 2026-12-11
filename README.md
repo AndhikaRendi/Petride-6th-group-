@@ -285,6 +285,7 @@ petrideGIT/
 │   └── database.php    # PDO connection to SQLite
 ├── database/
 │   ├── create_admin.php
+│   ├── reset.php
 │   ├── schema.sql
 │   ├── setup.php
 │   └── verify.php
