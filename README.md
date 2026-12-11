@@ -2,6 +2,7 @@
 ### Pet Transportation Booking Information System
 
 Andhika Rendi Firsta (1313625099)
+Wisnu Drajad Utomo (1313625085)
 
 PetRide is our final Basic Web Programming semester project: a web-based pet transportation booking system developed as a university group project. Customers can register pets and create bookings, administrators can manage bookings and assign couriers, and couriers can update delivery progress.
 
