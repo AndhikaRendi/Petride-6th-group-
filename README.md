@@ -144,8 +144,9 @@ Use this only when you intentionally want to erase **all** existing PetRide data
    ```
 
 3. Read the warning and type `RESET` in uppercase when prompted. Any other response cancels the operation.
-4. The script deletes the existing SQLite database files and recreates an empty database using the current schema.
-5. Create a new administrator with `C:\php\php.exe database\create_admin.php`, then add your services again through **Admin Dashboard → View Database → Services**.
+4. The script deletes the existing SQLite database and its SQLite sidecar files, then recreates an empty database using the current schema. It prints the exact database path and verifies that the user and remember-me session counts are both zero.
+5. You can run `C:\php\php.exe database\verify.php` to see the exact SQLite file path, user count by role, remember-me session count, and database integrity.
+6. Create a new administrator with `C:\php\php.exe database\create_admin.php`, then add your services again through **Admin Dashboard → View Database → Services**.
 
 This reset command is separate from `database/setup.php`. The normal setup command remains non-destructive and should be used for a fresh setup or to apply the project's table updates without intentionally deleting existing records.
 
