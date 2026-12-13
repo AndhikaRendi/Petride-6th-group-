@@ -1,7 +1,7 @@
 # PetRide
 ### Pet Transportation Booking Information System
 
-Andhika Rendi Firsta (1313625099) / Wisnu Drajad Utomo (1313625085)
+Project team: Andhika Rendi Firsta and Wisnu Drajad Utomo
 
 PetRide is our final Basic Web Programming semester project: a web-based pet transportation booking system developed as a university group project. Customers can register pets and create bookings, administrators can manage bookings and assign couriers, and couriers can update delivery progress.
 
@@ -40,15 +40,15 @@ For a Windows setup, install or prepare:
 3. A modern browser such as Chrome, Edge, or Firefox.
 4. The PetRide project files.
 
-The project has been developed using a PHP executable at `C:\php\php.exe`. If PHP is installed somewhere else, replace that path in the commands below with the location of your own `php.exe`.
+The commands below use `php`, which assumes the folder containing `php.exe` has been added to your Windows `PATH`. If PHP is not on `PATH`, use the full path to your own executable instead (for example, `& "C:\path\to\php.exe" -v` in PowerShell).
 
 ### Check PHP and SQLite support
 
 Open PowerShell and run:
 
 ```powershell
-C:\php\php.exe -v
-C:\php\php.exe -m
+php -v
+php -m
 ```
 
 The module list should include:
@@ -60,7 +60,7 @@ The module list should include:
 To see which configuration file PHP is loading:
 
 ```powershell
-C:\php\php.exe --ini
+php --ini
 ```
 
 If SQLite modules are missing:
@@ -79,7 +79,7 @@ If SQLite modules are missing:
    extension=sqlite3
    ```
 
-4. Save `php.ini`, then run `C:\php\php.exe -m` again to confirm the modules appear.
+4. Save `php.ini`, then run `php -m` again to confirm the modules appear.
 
 If the modules still do not load, check that the PHP package and extension files are from the same PHP distribution and architecture.
 
@@ -106,7 +106,7 @@ Your extracted repository folder may have a slightly different name. The importa
 A fresh copy of the repository does not contain a ready-made `petride.sqlite` database. Create it by running the setup script from the `petrideGIT` project root:
 
 ```powershell
-C:\php\php.exe database\setup.php
+php database\setup.php
 ```
 
 A successful setup prints a message similar to:
@@ -121,7 +121,7 @@ The setup script creates the tables and applies the small booking-detail migrati
 You can verify that the tables exist:
 
 ```powershell
-C:\php\php.exe database\verify.php
+php database\verify.php
 ```
 
 The generated database file is:
@@ -140,14 +140,14 @@ Use this only when you intentionally want to erase **all** existing PetRide data
 2. From the `petrideGIT` project root, run:
 
    ```powershell
-   C:\php\php.exe database\reset.php
+   php database\reset.php
    ```
 
 3. Read the warning and type `RESET` in uppercase when prompted. Any other response cancels the operation.
 4. The script deletes the existing SQLite database and its SQLite sidecar files, then recreates an empty database using the current schema. It prints the exact database path and verifies that the user and remember-me session counts are both zero.
-5. You can run `C:\php\php.exe database\verify.php` to see the exact SQLite file path, user count by role, remember-me session count, and database integrity.
-6. To clear the old email shortcuts saved in your browser, open `http://localhost:8000/app/views/login.php?clear-saved=1` after starting the server. This clears only PetRide's saved-account shortcuts in that browser; it does not clear passwords saved separately by the browser's password manager.
-7. Create a new administrator with `C:\php\php.exe database\create_admin.php`, then add your services again through **Admin Dashboard → View Database → Services**.
+5. You can run `php database\verify.php` to see the exact SQLite file path, user count by role, remember-me session count, and database integrity.
+6. To clear the old email shortcuts saved in your browser, open `http://127.0.0.1:8001/app/views/login.php?clear-saved=1` after starting the server. This clears only PetRide's saved-account shortcuts in that browser; it does not clear passwords saved separately by the browser's password manager.
+7. Create a new administrator with `php database\create_admin.php`, then add your services again through **Admin Dashboard → View Database → Services**.
 
 This reset command is separate from `database/setup.php`. The normal setup command remains non-destructive and should be used for a fresh setup or to apply the project's table updates without intentionally deleting existing records.
 
@@ -158,7 +158,7 @@ The first administrator is created from the command line. Do this after creating
 From the `petrideGIT` project root, run:
 
 ```powershell
-C:\php\php.exe database\create_admin.php
+php database\create_admin.php
 ```
 
 The script asks for:
@@ -200,7 +200,7 @@ Customers will see the saved services on the booking page.
 In the first window, run the PHP built-in server:
 
 ```powershell
-C:\php\php.exe -S localhost:8000
+php -S 127.0.0.1:8001 -t "$PWD"
 ```
 
 This window is now dedicated to the web server. Leave it open while using PetRide; it displays server activity and must keep running for the website to work. To stop the server, press **Ctrl + C** in this window.
@@ -219,29 +219,29 @@ If you have not initialized the database or created the first administrator yet,
 
 Open the application in your browser:
 
-**[http://localhost:8000/app/views/home.php](http://localhost:8000/app/views/home.php)**
+**[http://127.0.0.1:8001/app/views/home.php](http://127.0.0.1:8001/app/views/home.php)**
 
 Do not open the PHP files directly with `file://`; they must be served through PHP.
 
-If port 8000 is already in use, start PHP on another port, for example:
+If port 8001 is already in use, choose another available port, such as 8002:
 
 ```powershell
-C:\php\php.exe -S localhost:8001
+php -S 127.0.0.1:8002 -t "$PWD"
 ```
 
-Then open `http://localhost:8001/app/views/home.php`.
+Then open `http://127.0.0.1:8002/app/views/home.php`. Use the same host and port consistently in the browser; do not switch between `localhost` and `127.0.0.1` during a session.
 
 ### Main pages
 
 | Page | Local URL |
 |---|---|
-| Home | `http://localhost:8000/app/views/home.php` |
-| Login | `http://localhost:8000/app/views/login.php` |
-| Customer registration | `http://localhost:8000/app/views/register.php` |
-| Courier registration | `http://localhost:8000/app/views/courier-register.php` |
-| Customer dashboard | `http://localhost:8000/app/views/dashboard.php` |
-| Courier dashboard | `http://localhost:8000/app/views/courier-dashboard.php` |
-| Admin dashboard | `http://localhost:8000/app/views/admin-dashboard.php` |
+| Home | `http://127.0.0.1:8001/app/views/home.php` |
+| Login | `http://127.0.0.1:8001/app/views/login.php` |
+| Customer registration | `http://127.0.0.1:8001/app/views/register.php` |
+| Courier registration | `http://127.0.0.1:8001/app/views/courier-register.php` |
+| Customer dashboard | `http://127.0.0.1:8001/app/views/dashboard.php` |
+| Courier dashboard | `http://127.0.0.1:8001/app/views/courier-dashboard.php` |
+| Admin dashboard | `http://127.0.0.1:8001/app/views/admin-dashboard.php` |
 
 Sign in through the login page. PetRide redirects signed-in users to the dashboard for their account role.
 
@@ -261,11 +261,11 @@ Use the account created with `database/create_admin.php`. Administrator accounts
 Make sure the database has been initialized first. Run these commands from the `petrideGIT` project root:
 
 ```powershell
-C:\php\php.exe tests\test_user_model.php
-C:\php\php.exe tests\test_models.php
-C:\php\php.exe tests\test_auth_controller.php
-C:\php\php.exe tests\test_remember_token.php
-C:\php\php.exe tests\test_controllers.php
+php tests\test_user_model.php
+php tests\test_models.php
+php tests\test_auth_controller.php
+php tests\test_remember_token.php
+php tests\test_controllers.php
 ```
 
 Each test script prints its results in PowerShell. The test files use transactions and roll back their test records so that test accounts and test bookings are not intentionally left in the project database.
@@ -276,13 +276,13 @@ Each test script prints its results in PowerShell. The test files use transactio
 PHP cannot find the SQLite PDO driver. Check the loaded `php.ini` and confirm that `pdo_sqlite` and `sqlite3` appear in `php -m`. Restart the PHP server after changing the configuration.
 
 ### `PetRide database was not found`
-Run `C:\php\php.exe database\setup.php` from inside the `petrideGIT` project root. Confirm that `database\petride.sqlite` was created.
+Run `php database\setup.php` from inside the `petrideGIT` project root. Confirm that `database\petride.sqlite` was created.
 
 ### The browser shows a 404 or the PHP code is downloaded/displayed
 Make sure the PHP server is running and open the full local URL ending in `/app/views/home.php`. Do not open the file from Windows Explorer.
 
 ### The server says the address/port is already in use
-Another process is using port 8000. Stop the other PHP server with Ctrl + C, or start this one on port 8001 and use the matching browser URL.
+Another process is using the selected port. Stop the other PHP server with Ctrl + C, or choose another port (for example, 8002) and use the matching browser URL.
 
 ### The admin creation script says an administrator already exists
 This is expected when an admin account has already been created in the current database. Use that account to sign in. Do not delete the SQLite database just to create another administrator.
@@ -291,7 +291,7 @@ This is expected when an admin account has already been created in the current d
 Make sure the new project files were copied into the existing `petrideGIT` folder, restart the PHP server, and hard-refresh the browser with **Ctrl + Shift + R**. Keep the existing `database/petride.sqlite` file.
 
 ### Login or API requests do not keep the signed-in session
-Use `localhost` consistently for the server and browser. Do not alternate between `localhost` and `127.0.0.1`, because the browser treats their session cookies separately.
+Use the same host and port consistently for the server and browser. Do not alternate between `localhost` and `127.0.0.1`, because the browser treats their session cookies separately.
 
 ## 12. Project structure
 
@@ -325,7 +325,7 @@ petrideGIT/
 ## 13. API and project notes
 
 - API entry point: `public/api/index.php`.
-- API requests use the `route` query parameter. For example: `http://localhost:8000/public/api/index.php?route=services`.
+- API requests use the `route` query parameter. For example: `http://127.0.0.1:8001/public/api/index.php?route=services`.
 - API routes that require login use the same PHP session as the website.
 - More API route details and example request bodies are in [docs/api-guide.md](petrideGIT/docs/api-guide.md) when viewed from the repository root.
 - The Postman collection is located in `postman/`.
