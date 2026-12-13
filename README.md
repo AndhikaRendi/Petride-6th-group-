@@ -35,7 +35,7 @@ No Composer install, MySQL server, Apache, or Node.js build step is required for
 
 For a Windows setup, install or prepare:
 
-1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features. For Windows downloads, use the [official PHP for Windows downloads](https://windows.php.net/download/). Extract the PHP package (for example, to `C:\php`) and use the included `php.exe`.
+1. **PHP 8.0 or newer**, with the command-line executable available. The PHP code uses PHP 8 features. For Windows downloads, use the [official PHP for Windows downloads](https://windows.php.net/download/). Extract the PHP package to a folder of your choice and use the included `php.exe`.
 2. PHP extensions **PDO**, **pdo_sqlite**, and **sqlite3** enabled.
 3. A modern browser such as Chrome, Edge, or Firefox.
 4. The PetRide project files.
