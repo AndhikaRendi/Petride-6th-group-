@@ -174,6 +174,16 @@ The script only creates the first administrator. If an administrator already exi
 
 After the first administrator is created, you can sign in through the normal PetRide login page.
 
+### List registered accounts
+
+To view the registered account IDs, names, email addresses, and roles in PowerShell, run this command from the `petrideGIT` project root:
+
+```powershell
+C:\php\php.exe database\list_users.php
+```
+
+This is a command-line-only utility. It does **not** display passwords or password hashes. PetRide stores passwords as one-way hashes, so the original passwords cannot be retrieved from the database. The command is intended to help you check which email addresses are registered and which role belongs to each account.
+
 ## 7. Add services before creating bookings
 
 A newly initialized database has no service catalogue entries. Add the services your group wants to demonstrate:
@@ -303,6 +313,7 @@ petrideGIT/
 │   └── database.php    # PDO connection to SQLite
 ├── database/
 │   ├── create_admin.php
+│   ├── list_users.php
 │   ├── reset.php
 │   ├── schema.sql
 │   ├── setup.php
